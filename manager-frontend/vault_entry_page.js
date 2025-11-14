@@ -109,14 +109,12 @@ if(jsonData.vaultEntryModels == null){
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-  console.log("hey");
-
   const urlParams = new URLSearchParams(window.location.search);
 
   const vaultId = urlParams.get("vaultId");
 
 
-
+  
   const response = await fetch(`http://localhost:8080/vault/${vaultId}`, {
 
     method: "GET",
@@ -156,12 +154,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let entries = jsonData.vaultEntryModels;
 
 
-
-  // Funktion zum Rendern der Tabelle
-
   const render = (renderEntries) => {
-
-    console.log("test");
 
     let html = `
 
@@ -201,7 +194,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           <td>${e.notes}</td>
 
-          <td><button>Edit</button><button>Delete</button></td>
+          <td><button onclick="handleEdit(${e.id})">Edit</button><button onclick="handleDelete(${e.id})"">Delete</button></td>
 
         </tr>
 
@@ -210,28 +203,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
 
-
-    // Formularzeile immer unten anhängen
-
     html += `
 
       <tr>
-
-        <form id="addEntryForm">
 
           <td><input id="addEntryTitle" placeholder="Title" required></td>
 
           <td><input id="addEntryUsername" placeholder="Username" required></td>
 
-          <td><input id="addEntryPassword" placeholder="Password" required></td>
+          <td><input id="addEntryPassword" placeholder="Password" required><label>Auto-generate</label><input type="checkbox" id="doAutoGenPass"></td>
 
           <td><input id="addEntryUrl" placeholder="URL" required></td>
 
-          <td><input id="addEntryNotes" placeholder="Notes" required></td>
+          <td><input id="addEntryNotes" placeholder="Notes" required</input></td>
 
           <td><button type="submit">Add Entry</button></td>
-
-        </form>
 
       </tr>
 
@@ -247,9 +233,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   };
 
+  const handleEdit = (id) => {
 
+  }
 
-  // EventListener für das Add-Entry-Formular
+  const handleDelete = async (id) => {
+      const delResponse = await fetch(`http://localhost:8080/vault/${id}`, {
+      method: "DELETE",
+      })
+
+      const newResponse = await fetch(`http://localhost:8080/vault/${vaultId}`, {
+        method: "GET",
+      });
+
+      entries = newResponse.vaultEntryModels
+
+      render(entries)
+  }
+
 
   const setupAddEntryForm = () => {
 
@@ -267,21 +268,26 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const newTitle = document.getElementById("addEntryTitle").value.trim();
 
-      const newUsername = document
+      const newUsername = document.getElementById("addEntryUsername").value.trim();
 
-        .getElementById("addEntryUsername")
-
-        .value.trim();
-
-      const newPassword = document
-
-        .getElementById("addEntryPassword")
-
-        .value.trim();
+      const newPassword = document.getElementById("addEntryPassword").value.trim();
 
       const newUrl = document.getElementById("addEntryUrl").value.trim();
 
       const newNotes = document.getElementById("addEntryNotes").value.trim();
+
+      const checkBox = document.getElementById("doAutoGenPass").checked
+      
+      let doAutoGen = false
+
+      //MAKE SELECTABLE
+      const useSymbols = "NUMBERS,UPPER_CASE"
+      const passLength = 8
+      
+      if(checkBox){
+        doAutoGen = true
+      }
+    
 
 
 
@@ -301,9 +307,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
+      console.log(vaultEntryDto);
+
+      console.log(vaultId);
+
+
+
       const response = await fetch(
 
-        `http://localhost:8080/vault/${vaultId}/vaultEntry/`,
+        `http://localhost:8080/vault/${vaultId}/vaultEntry/?autoGenPass=${doAutoGen}&symbols=${useSymbols}&length=${passLength}`,
 
         {
 
@@ -319,19 +331,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
-      const savedEntry = await response.json();
+      const savedEntry = await response.json()
 
-      entries.push(savedEntry);
-
-
-
-      // Formular nach Submit leeren
-
+      entries.push(savedEntry[savedEntry.length-1])
+      
       addEntryForm.reset();
 
-
-
-      render(entries); // Tabelle komplett neu rendern
+      render(entries); 
 
     });
 
@@ -339,7 +345,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
-  // Suchfunktion
+
 
   searchInput.addEventListener("keyup", () => {
 
@@ -372,9 +378,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   render(entries);
 
 });
-
-
-
 
 
 
