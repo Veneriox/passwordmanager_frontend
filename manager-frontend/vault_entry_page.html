@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>User Home Page</title>
+        <style>
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+            th,
+            td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f2f2f2;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Vault Entries</h1>
+        <input placeholder="WORK IN PROGRESS" id="entrySearchInput">
+        <h3 id="vaultEntryHeader"></h3>
+        <table id="entryDisplayTable"></table>
+        <script type="module" src="./vault_entry_page.js"></script>
+    </body>
+</html>

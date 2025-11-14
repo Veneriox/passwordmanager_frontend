@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome! Log In</title>
+  </head>
+  <body>
+    <h1>--- The PasswordManager ---</h1>
+    <h3>Welcome to the most amazing password manager in human history!</h3>
+    <p>In order to use it, you need an account. Below are options to log into an existing account or create a new one.</p>
+    <div>
+      <h4>Log into account</h4>
+      <form id="startLoginForm">
+        <input placeholder="Username" type="text" required id="loginUsername" name="username">
+        <input placeholder="Password" type="password" required id="loginPassword" name="password">
+        <button type="submit" id="startLoginButton">Submit</button>
+      </form>
+      <p style="display: block;">Or <a href="registration-dialogue.html">create account</a></p>
+    </div>
+    <script src="./src/main.js" defer></script>
+  </body>
+</html>

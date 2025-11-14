@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Account Registration</title>
+    </head>
+    <body>
+        <h1>Account Registration</h1>
+        <p>Enter your credentials to create an account.</p>
+        <form id="accountCreationForm">
+            <input placeholder="Username" type="text" required id="regUsername" name="username"></input>
+            <input placeholder="Email Address" type="email" required id="regMail" name="mail"></input>
+            <input placeholder="Password" type="password" required id="regPassword" name="password"></input>
+            <input placeholder="Repeat Password" type="password" required id="regPasswordConfirm"></input>
+            <button>Create Account</button>
+        </form>
+        <p><a href="index.html">Return to existing user login page</a></p>
+        <script src="./src/account-creation.js"></script>
+    </body>
+</html>
